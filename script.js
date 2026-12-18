@@ -26,21 +26,21 @@ document.addEventListener("keydown", (e) => {
         e.preventDefault();
     }
 
-    if (e.key === "ArrowLeft"  e.key === "a"  e.key === "A") {
+    if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
         movingLeft = true;
     }
 
-    if (e.key === "ArrowRight"  e.key === "d"  e.key === "D") {
+    if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
         movingRight = true;
     }
 });
 
 document.addEventListener("keyup", (e) => {
-    if (e.key === "ArrowLeft"  e.key === "a"  e.key === "A") {
+    if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
         movingLeft = false;
     }
 
-    if (e.key === "ArrowRight"  e.key === "d"  e.key === "D") {
+    if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
         movingRight = false;
     }
 });
@@ -55,12 +55,15 @@ function moveHero() {
         heroX += moveSpeed;
     }
 
-    heroX = Math.max(0, Math.min(heroX, game.clientWidth - heroWidth));
+    heroX = Math.max(
+        0,
+        Math.min(heroX, game.clientWidth - heroWidth)
+    );
 
     hero.style.left = heroX + "px";
 }
 
-// ایجاد آیتم تصادفی
+// ایجاد غذا و تله
 function createItem() {
     if (!gameRunning) return;
 
@@ -68,7 +71,6 @@ function createItem() {
     const item = document.createElement("div");
 
     item.classList.add("item", type);
-    game.appendChild(item);
 
     const size = type === "food" ? 90 : 100;
 
@@ -79,6 +81,8 @@ function createItem() {
 
     item.style.left = x + "px";
     item.style.top = "-100px";
+
+    game.appendChild(item);
 
     items.push({
         el: item,
@@ -105,7 +109,7 @@ function moveItems() {
         const itemLeft = it.el.offsetLeft;
         const itemRight = itemLeft + it.size;
 
-        // تشخیص برخورد مستطیلی (AABB)
+        // تشخیص برخورد
         const collision = !(
             heroRight < itemLeft ||
             heroLeft > itemRight ||
@@ -127,7 +131,7 @@ function moveItems() {
             continue;
         }
 
-        // حذف آیتم خارج‌شده از صفحه
+        // حذف آیتم خارج شده از صفحه
         if (top > game.clientHeight) {
             it.el.remove();
             items.splice(i, 1);
@@ -135,7 +139,7 @@ function moveItems() {
     }
 }
 
-// به‌روزرسانی امتیاز و جان
+// به روز رسانی امتیاز و جان
 function updateScoreLives() {
     scoreEl.textContent = "Score: " + score;
     livesEl.textContent = "Lives: " + lives;
@@ -162,3 +166,6 @@ const itemSpawner = setInterval(createItem, 1000);
 
 // اجرای حلقه بازی
 const gameLoop = setInterval(gameTick, 20);
+
+// نمایش امتیاز اولیه
+updateScoreLives();
